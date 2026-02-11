@@ -838,8 +838,8 @@ nav a:hover {
 
 @media (max-width: 768px) {
   .hero-caption {
-    left: 20px;
-    bottom: 24px;
+    left: 15px;
+    bottom: 20px;
     gap: 6px;
   }
 
@@ -848,7 +848,24 @@ nav a:hover {
   }
 
   .hero-caption-link {
-    font-size: clamp(14px, 4vw, 17px);
+    font-size: clamp(1.5em, 5vw, 2em);
+    left: var(--hero-link-position-left, 10px);
+    bottom: var(--hero-link-position-bottom, 15px);
+    padding-bottom: 6px;
+  }
+
+  .hero-caption-link::before {
+    bottom: 12px;
+    height: 1px;
+  }
+
+  .hero-caption-link::after {
+    bottom: -3px;
+    height: 1px;
+  }
+
+  .hero-caption-link:hover {
+    transform: scale(1.02);
   }
 }
 
