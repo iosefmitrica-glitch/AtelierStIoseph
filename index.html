@@ -140,7 +140,6 @@
 
         <!-- Hero Text unten links -->
         <div class="hero-caption">
-          <div class="hero-caption-title">Atelier St. Ioseph</div>
           <a href="#about" class="hero-caption-link">Entdecken Sie mehr</a>
         </div>
       </section>
@@ -156,6 +155,9 @@
           <p>Beim Malen geht es mir darum, genau hinzusehen und jede Form mit Bedacht auszuarbeiten. Eine Ikone entsteht für mich Schritt für Schritt. Zeit, Geduld und Sorgfalt sind untrennbar mit diesem Prozess verbunden – gerade diese Ruhe und Konzentration lassen mich in der Arbeit aufgehen.</p>
           <p>Alle meine Arbeiten entstehen von Hand. Auf dieser Website zeige ich eine Auswahl meiner Ikonen und gebe Einblicke in meine Arbeitsweise.</p>
         </div>
+
+        <!-- Galerie Überschrift -->
+        <h2 class="gallery-heading">Meine Sammlung</h2>
 
         <!-- Galerie mit 3 Bildern -->
         <div class="gallery-container">
@@ -178,31 +180,6 @@
             <div class="gallery-overlay">
               <h3>Ikonenmalerei</h3>
               <p>Meisterwerk</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Services Sektion -->
-      <section id="services" class="services">
-        <div class="container">
-          <!-- Überschrift - ändere für anderen Titel -->
-          <h2>Unsere Services</h2>
-          <!-- Beschreibung - ändere für anderen Text -->
-          <p>Entdecken Sie unsere Dienstleistungen rund um die Ikonenmalerei.</p>
-          <div class="service-list">
-            <!-- Einzelner Service - dupliziere für mehr Services -->
-            <div class="service">
-              <h3>Maßgeschneiderte Ikonen</h3>
-              <p>Erstellen Sie Ihre eigene Ikone nach Ihren Wünschen.</p>
-            </div>
-            <div class="service">
-              <h3>Workshops</h3>
-              <p>Lernen Sie die Grundlagen der Ikonenmalerei.</p>
-            </div>
-            <div class="service">
-              <h3>Beratung</h3>
-              <p>Persönliche Beratung zur Auswahl der passenden Ikone.</p>
             </div>
           </div>
         </div>
@@ -820,7 +797,13 @@
             }
           }
           if (heroCaption) {
+            heroCaption.classList.add('transitioning');
             heroCaption.classList.toggle('dark', index !== 0);
+            
+            // Remove transitioning class after animation completes
+            setTimeout(() => {
+              heroCaption.classList.remove('transitioning');
+            }, 600);
           }
         }
 
@@ -844,6 +827,28 @@
         
         // Ändere Bild alle 10 Sekunden
         setInterval(nextSlide, 10000);
+      })();
+      
+      // === SMOOTH SCROLL ===
+      (function() {
+        // Smooth scroll für alle internen Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+          anchor.addEventListener('click', function (e) {
+            const href = this.getAttribute('href');
+            
+            // Ignoriere Hashes die keine Sections sind (wie #contact für die Seite)
+            if (href === '#' || href === '#contact') return;
+            
+            const target = document.querySelector(href);
+            if (target) {
+              e.preventDefault();
+              target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+              });
+            }
+          });
+        });
       })();
     </script>
   </body>
