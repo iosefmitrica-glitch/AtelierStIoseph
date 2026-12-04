@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="de">
   <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -110,7 +110,6 @@
         <ul class="menu-list">
           <li><a href="#home" class="menu-link">Home</a></li>
           <li><a href="#about" class="menu-link">Über Mich</a></li>
-          <li><a href="#services" class="menu-link">Services</a></li>
           <li><a href="#gallery" class="menu-link">Galerie</a></li>
         </ul>
 
@@ -157,7 +156,7 @@
         </div>
 
         <!-- Galerie Überschrift -->
-        <h2 class="gallery-heading">Meine Sammlung</h2>
+        <h2 class="gallery-heading" id="gallery">Meine Sammlung</h2>
 
         <!-- Galerie mit 3 Bildern -->
         <div class="gallery-container">
@@ -185,52 +184,19 @@
         </div>
       </section>
 
-      <!-- Galerie Sektion -->
-      <section id="gallery" class="gallery">
-        <div class="container">
-          <!-- Überschrift - ändere für anderen Titel -->
-          <h2>Meine Sammlung</h2>
-          <div class="icons">
-            <div class="icon">
-              <img src="https://via.placeholder.com/300x200/FF6B6B/FFFFFF?text=Ikon+1" alt="Ikon 1">
-              <p>Schöne Ikone mit goldenen Details.</p>
-            </div>
-            <div class="icon">
-              <img src="https://via.placeholder.com/300x200/4ECDC4/FFFFFF?text=Ikon+2" alt="Ikon 2">
-              <p>Minimalistische Darstellung der Ruhe.</p>
-            </div>
-            <div class="icon">
-              <img src="https://via.placeholder.com/300x200/45B7D1/FFFFFF?text=Ikon+3" alt="Ikon 3">
-              <p>Traditionelle Ikone mit moderner Note.</p>
-            </div>
-            <div class="icon">
-              <img src="https://via.placeholder.com/300x200/F9CA24/FFFFFF?text=Ikon+4" alt="Ikon 4">
-              <p>Leuchtende Farben für Inspiration.</p>
-            </div>
-            <div class="icon">
-              <img src="https://via.placeholder.com/300x200/6C5CE7/FFFFFF?text=Ikon+5" alt="Ikon 5">
-              <p>Tiefe Symbolik in sanften Tönen.</p>
-            </div>
-            <div class="icon">
-              <img src="https://via.placeholder.com/300x200/A29BFE/FFFFFF?text=Ikon+6" alt="Ikon 6">
-              <p>Handwerkskunst der alten Schule.</p>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <!-- Footer -->
       <footer>
         <div class="container">
           <p>&copy; 2025 Atelier St. Ioseph. Alle Rechte vorbehalten.</p>
-          <div class="social-links">
-            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
-          </div>
           <div class="legal-links">
             <a href="#privacy" class="privacy-link">Datenschutz</a>
             <span class="sep">•</span>
-            <a href="#" class="impressum-link">Impressum</a>
+            <a href="#impressum" class="impressum-link">Impressum</a>
+          </div>
+          <div class="impressum" id="impressum">
+            <h2>Impressum</h2>
+            <p><strong>Iosef Mitrica</strong><br>Atelier St. Ioseph<br>Hausenerstr. 24<br>78224 Singen (Hohentwiel)<br><a href="mailto:Iosef.mitrica@icloud.com">Iosef.mitrica@icloud.com</a></p>
           </div>
         </div>
       </footer>
@@ -256,11 +222,15 @@
           <h1>Kontakt</h1>
           <p class="contact-intro">Interessiert? Schreibe uns für Anfragen oder Bestellungen.</p>
           
-          <form class="contact-form">
-            <input type="text" placeholder="Name" required>
-            <input type="email" placeholder="E-Mail" required>
-            <textarea placeholder="Nachricht"></textarea>
-            <button type="submit">Senden</button>
+          <form class="contact-form" id="contactForm">
+            <label for="contactName">Name</label>
+            <input id="contactName" name="name" type="text" autocomplete="name" required>
+            <label for="contactEmail">E-Mail</label>
+            <input id="contactEmail" name="email" type="email" autocomplete="email" required>
+            <label for="contactMessage">Nachricht</label>
+            <textarea id="contactMessage" name="message" required></textarea>
+            <p class="contact-form-note">Beim Senden öffnet sich dein E-Mail-Programm mit deiner Nachricht.</p>
+            <button type="submit">E-Mail vorbereiten</button>
           </form>
         </div>
       </section>
@@ -299,7 +269,7 @@
           <p>
             Verantwortlich für die Datenverarbeitung auf dieser Website ist:<br><br>
             <strong>Atelier St. Ioseph</strong><br>
-            Josef Mitrica<br>
+            Iosef Mitrica<br>
             Hausenerstr. 24<br>
             78224 Singen (Hohentwiel)<br>
             E-Mail: Iosef.mitrica@icloud.com
@@ -336,7 +306,7 @@
 
           <h3>c) Kontaktaufnahme per E-Mail oder Kontaktformular</h3>
           <p>
-            Wenn Sie uns per E-Mail oder über ein Kontaktformular kontaktieren, verarbeiten wir die von Ihnen mitgeteilten personenbezogenen Daten (z. B. Name, E-Mail-Adresse, Nachricht), um Ihre Anfrage zu beantworten und ggf. einen Kauf oder Auftrag vorzubereiten.
+            Wenn Sie uns per E-Mail kontaktieren, verarbeiten wir die von Ihnen mitgeteilten personenbezogenen Daten (z. B. Name, E-Mail-Adresse, Nachricht), um Ihre Anfrage zu beantworten und ggf. einen Kauf oder Auftrag vorzubereiten. Das Kontaktformular auf dieser Website überträgt keine Daten an einen Website-Server, sondern öffnet ein E-Mail-Programm mit den eingegebenen Angaben. Erst wenn Sie die E-Mail dort absenden, werden die Angaben übermittelt.
           </p>
           <p>
             <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (Vertragsanbahnung).<br>
@@ -370,23 +340,14 @@
           </p>
 
           <h2>4. Cookies</h2>
-          <p>
-            Unsere Website verwendet ausschließlich technisch notwendige Cookies, die für den Betrieb der Website erforderlich sind (z. B. zur Seitendarstellung).
-          </p>
-          <p>
-            Es werden keine Analyse-, Tracking- oder Marketing-Cookies eingesetzt.
-          </p>
-          <p>
-            <strong>Rechtsgrundlage:</strong> § 25 Abs. 2 TTDSG i. V. m. Art. 6 Abs. 1 lit. f DSGVO.
-          </p>
+          <p>Die Website setzt nach aktuellem Stand keine Cookies. Sie speichert die lokal gewählten Einstellungen für Höhe und Bildposition des Titelbilds im Local Storage des Browsers. Diese Werte verlassen das Gerät nicht.</p>
+          <p>Es werden keine Analyse-, Tracking- oder Marketing-Dienste eingesetzt.</p>
 
           <h2>5. Externe Inhalte und Drittanbieter</h2>
           <p>
             Auf dieser Website werden keine Analyse- oder Tracking-Dienste eingesetzt.
           </p>
-          <p>
-            Schriftarten und Icons (z. B. Google Fonts oder Font Awesome) werden lokal eingebunden, sodass beim Besuch unserer Website keine Verbindung zu externen Servern hergestellt wird.
-          </p>
+          <p>Diese Website lädt Schriftarten von Google Fonts über fonts.googleapis.com und fonts.gstatic.com sowie das Icon-Stylesheet von cdnjs.cloudflare.com (Font Awesome). Beim Laden dieser Inhalte stellt dein Browser eine Verbindung zu den jeweiligen Anbietern her; dabei wird insbesondere deine IP-Adresse übermittelt.</p>
 
           <h2>6. Speicherung bei Vertragsabschluss</h2>
           <p>
@@ -848,6 +809,21 @@
               });
             }
           });
+        });
+      })();
+
+      // Statisches Formular: Nachricht im lokalen E-Mail-Programm vorbereiten.
+      (function() {
+        const form = document.getElementById('contactForm');
+        if (!form) return;
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const name = form.elements.name.value.trim();
+          const email = form.elements.email.value.trim();
+          const message = form.elements.message.value.trim();
+          const subject = encodeURIComponent('Anfrage über Atelier St. Ioseph');
+          const body = encodeURIComponent(`Name: ${name}\nE-Mail: ${email}\n\n${message}`);
+          window.location.href = `mailto:Iosef.mitrica@icloud.com?subject=${subject}&body=${body}`;
         });
       })();
     </script>

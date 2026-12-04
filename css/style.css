@@ -28,7 +28,6 @@
   --privacy-back-btn-left: 50px; /* Zurück-Button Abstand von links (z.B. 40px mehr rechts, 20px weniger) */
   --privacy-header-border-top: 200px; /* Position der grauen Linie unter Zurück (z.B. 200px höher, 250px tiefer) */
   --privacy-header-border-height: 1px; /* Dicke der grauen Linie (z.B. 1px dünn, 3px dick) */
-  --privacy-header-border-height: 1px; /* Dicke der grauen Linie (z.B. 1px dünn, 3px dick) */
 
   /* Datenschutz Logo Steuerung */
   --privacy-logo-height: 150px; /* Groesse des Logos im Datenschutz-Header */
@@ -167,7 +166,6 @@ nav.top-nav {
   right: 0;
   z-index: 1001; /* Über scroll-bar */
   background: transparent;
-  padding: 20px 30px;
   padding: 20px 30px;
   margin: 0;
 }
@@ -905,15 +903,15 @@ nav a:hover {
   text-shadow: 1px 1px 3px rgba(0,0,0,0.7); /* Schatten für Sichtbarkeit - passe an. */
 }
 
-/* Sektionen About, Services, Gallery, Contact - Padding, zentrierter Text, heller Hintergrund */
-.about, .services, .gallery, .contact {
+/* Sektion About - Padding, zentrierter Text, heller Hintergrund */
+.about {
   padding: 80px 20px; /* Viel Padding - ändere für mehr/weniger Platz */
   text-align: center; /* Text zentrieren */
   background: #f9f9f9; /* Heller Hintergrund - ändere für andere Farbe */
 }
 
-/* Überschriften in diesen Sektionen - große Schrift, Abstand unten */
-.about h2, .services h2, .gallery h2, .contact h2 {
+/* Überschrift in dieser Sektion - große Schrift, Abstand unten */
+.about h2 {
   font-size: 2.5em; /* Große Schrift - ändere für größer/kleiner */
   margin-bottom: 40px; /* Abstand unten */
   color: #333; /* Dunkle Farbe */
@@ -925,28 +923,11 @@ nav a:hover {
   font-size: 3.5em; /* Größer als andere Überschriften */
 }
 
-/* Paragraphen in About und Services - mittlere Schrift, max Breite */
-.about p, .services p {
+/* Paragraphen in About - mittlere Schrift, max Breite */
+.about p {
   font-size: 1.1em; /* Mittlere Schrift */
   max-width: 800px; /* Maximale Breite - ändere für breiter/schmaler */
   margin: 0 auto 40px; /* Zentrieren und Abstand unten */
-}
-
-/* Liste der Services - Flexbox für horizontale Anordnung, umbrechen */
-.service-list {
-  display: flex; /* Flexbox */
-  justify-content: space-around; /* Gleichmäßig verteilen */
-  flex-wrap: wrap; /* Umbrechen bei kleinerem Screen */
-  gap: 40px; /* Abstand zwischen Items - ändere für mehr/weniger */
-  max-width: 1200px; /* Maximale Breite */
-  margin: 0 auto; /* Zentrieren */
-}
-
-/* Einzelner Service - flexibel, min Breite, zentrierter Text */
-.service {
-  flex: 1; /* Gleichmäßige Breite */
-  min-width: 250px; /* Minimale Breite - ändere für schmaler/breiter */
-  text-align: center; /* Text zentrieren */
 }
 
 /* Galerie Überschrift Styling */
@@ -1661,6 +1642,18 @@ footer p {
   gap: 20px;
 }
 
+.contact-form label {
+  margin-bottom: -14px;
+  text-align: left;
+  font-size: 15px;
+}
+
+.contact-form-note {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+}
+
 .contact-form input,
 .contact-form textarea {
   padding: 15px;
@@ -1714,6 +1707,22 @@ footer p {
   color: #999;
   font-size: 14px;
   font-family: 'Ovo', serif;
+}
+
+.impressum {
+  margin: 24px auto 0;
+  max-width: 600px;
+  font-size: 14px;
+}
+
+.impressum h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.impressum p {
+  margin: 0;
+  line-height: 1.6;
 }
 
 /* ============================================
@@ -2104,4 +2113,386 @@ body.privacy-view.privacy-scrolled .privacy-back-btn {
 .legal-links .sep {
   margin: 0 10px;
   color: #bbb;
+}
+
+/* Mobile layout: kompakter Kopf, lesbare Inhalte und berührungsfreundliche Ziele */
+@media (max-width: 768px) {
+  :root {
+    --brand-logo-height: 88px;
+    --brand-logo-y: 0px;
+    --scroll-bar-height: 58px;
+    --privacy-scroll-bar-height: 58px;
+    --gallery-y: 0px;
+    --gallery-height: 340px;
+    --privacy-logo-height: 96px;
+    --privacy-logo-top: 52px;
+    --privacy-logo-x: 0px;
+    --privacy-logo-y: 0px;
+    --privacy-back-btn-top: 22px;
+    --privacy-back-btn-left: 18px;
+    --privacy-scroll-back-top: 16px;
+    --privacy-scroll-back-left: 18px;
+  }
+
+  html,
+  body {
+    min-width: 320px;
+    overflow-x: clip;
+  }
+
+  nav.top-nav {
+    box-sizing: border-box;
+    min-height: 68px;
+    padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+  }
+
+  .menu-toggle {
+    width: 44px;
+    height: 44px;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px;
+  }
+
+  .menu-toggle span {
+    width: 25px;
+    height: 2px;
+  }
+
+  .brand-logo {
+    top: 50%;
+    height: var(--brand-logo-height);
+    max-width: 42vw;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+  }
+
+  .contact-btn {
+    min-height: 42px;
+    height: 42px;
+    line-height: 1;
+    gap: 7px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.94);
+    color: #25221f;
+    font-size: 14px;
+    text-shadow: none;
+  }
+
+  .contact-text,
+  .contact-icon,
+  body.scrolled .contact-text,
+  body.scrolled .contact-icon {
+    color: #25221f;
+  }
+
+  .contact-icon {
+    font-size: 15px;
+  }
+
+  .scroll-logo,
+  .contact-scroll-logo,
+  .privacy-scroll-logo {
+    height: 48px;
+  }
+
+  .hero {
+    height: min(88svh, 760px);
+    min-height: 520px;
+    max-height: 760px;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 42% 0 0;
+    z-index: 4;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.46));
+  }
+
+  .carousel-slide {
+    object-position: center;
+  }
+
+  .hero-caption {
+    left: 22px;
+    right: 22px;
+    bottom: max(28px, env(safe-area-inset-bottom));
+    gap: 0;
+  }
+
+  .hero-caption-link {
+    left: 0;
+    bottom: 0;
+    width: fit-content;
+    max-width: 100%;
+    font-size: clamp(29px, 8vw, 38px);
+    line-height: 1.2;
+  }
+
+  .hero-caption-link::before {
+    bottom: 5px;
+  }
+
+  .hero-caption-link::after {
+    bottom: 0;
+  }
+
+  .about {
+    padding: 58px 22px 40px;
+  }
+
+  .about h2,
+  .gallery-heading {
+    font-size: clamp(36px, 10vw, 48px);
+    line-height: 1.15;
+  }
+
+  .about h2 {
+    margin: 0 0 24px;
+  }
+
+  .about p {
+    max-width: 560px;
+    margin: 0 auto 18px;
+    font-size: 16px;
+    line-height: 1.75;
+    text-align: left;
+  }
+
+  .gallery-heading {
+    margin: 42px 0 22px;
+  }
+
+  .about .gallery-container {
+    width: calc(100% + 44px);
+    margin: 0 -22px;
+    grid-template-columns: 1fr;
+    gap: 2px;
+    transform: none;
+  }
+
+  .gallery-item {
+    height: clamp(270px, 78vw, 360px);
+  }
+
+  .gallery-overlay,
+  .gallery-item:hover .gallery-overlay,
+  .gallery-item:focus-within .gallery-overlay {
+    opacity: 1;
+    transform: none;
+  }
+
+  .gallery-overlay {
+    padding: 20px;
+  }
+
+  footer {
+    margin-top: 0;
+    padding: 34px 20px 30px;
+  }
+
+  footer p {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .legal-links {
+    margin-top: 18px;
+    font-size: 14px;
+  }
+
+  .legal-links a {
+    display: inline-block;
+    padding: 8px 4px;
+  }
+
+  .impressum {
+    margin-top: 18px;
+    font-size: 13px;
+  }
+
+  .contact-header {
+    min-height: 90px;
+    padding: 12px 16px;
+  }
+
+  .contact-logo {
+    height: 76px;
+    max-width: 40vw;
+    object-fit: contain;
+    transform: none;
+  }
+
+  .back-button {
+    left: 14px;
+    top: 50%;
+    z-index: 2;
+    min-height: 44px;
+    padding: 8px 4px;
+    font-size: 14px;
+    transform: translateY(-50%);
+  }
+
+  .contact-page {
+    min-height: 0;
+    padding: 40px 20px 48px;
+  }
+
+  .contact-page h1 {
+    margin-bottom: 12px;
+    font-size: clamp(32px, 9vw, 42px);
+  }
+
+  .contact-intro {
+    margin: 0 auto 28px;
+    max-width: 34ch;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .contact-form {
+    gap: 12px;
+  }
+
+  .contact-form label {
+    margin: 4px 0 -6px;
+    font-size: 14px;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 16px;
+  }
+
+  .contact-form textarea {
+    min-height: 132px;
+  }
+
+  .contact-form button {
+    align-self: stretch;
+    min-height: 48px;
+    margin-top: 8px;
+    padding: 12px 20px;
+    border-radius: 8px;
+  }
+
+  .contact-form-note {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .contact-footer {
+    margin-top: 0;
+    padding: 24px 18px;
+  }
+
+  .privacy-header {
+    box-sizing: border-box;
+    min-height: 150px;
+    padding: 26px 18px 18px;
+  }
+
+  .privacy-header::after {
+    top: 132px;
+  }
+
+  .privacy-header .back-button {
+    top: 20px;
+    left: 14px;
+    transform: none;
+  }
+
+  .privacy-logo {
+    height: var(--privacy-logo-height);
+    max-width: 38vw;
+    top: 38px;
+    transform: translateX(-50%);
+  }
+
+  .privacy-page {
+    min-height: 0;
+    padding: 30px 20px 44px;
+  }
+
+  .privacy-page .container {
+    text-align: left;
+  }
+
+  .privacy-page h1 {
+    margin: 0 0 24px;
+    font-size: clamp(25px, 7vw, 32px);
+    line-height: 1.2;
+  }
+
+  .privacy-page h2 {
+    margin: 32px 0 12px;
+    font-size: 20px;
+    line-height: 1.35;
+    text-align: left;
+  }
+
+  .privacy-page h3 {
+    margin: 22px 0 10px;
+    font-size: 17px;
+    text-align: left;
+  }
+
+  .privacy-page p,
+  .privacy-page ul,
+  .privacy-page li {
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: left;
+  }
+
+  .privacy-page ul {
+    padding-left: 20px;
+    list-style-position: outside;
+  }
+
+  .privacy-page li {
+    margin-bottom: 6px;
+  }
+}
+
+@media (max-width: 380px) {
+  nav.top-nav {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .brand-logo {
+    max-width: 38vw;
+  }
+
+  .contact-btn {
+    gap: 5px;
+    padding: 0 9px;
+    font-size: 13px;
+  }
+
+  .hero-caption {
+    left: 18px;
+    right: 18px;
+  }
+
+  .about {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .about .gallery-container {
+    width: calc(100% + 36px);
+    margin-right: -18px;
+    margin-left: -18px;
+  }
 }
