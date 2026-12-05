@@ -810,11 +810,11 @@
         });
       })();
 
-      // Desktop-only gallery reveal as cards enter the viewport.
+      // Reveal gallery cards as they enter the viewport on desktop and mobile.
       (function() {
-        const desktopMotion = window.matchMedia('(min-width: 769px) and (hover: hover) and (prefers-reduced-motion: no-preference)');
+        const motionAllowed = window.matchMedia('(prefers-reduced-motion: no-preference)');
         const galleryItems = document.querySelectorAll('.gallery-item');
-        if (!desktopMotion.matches || !('IntersectionObserver' in window) || !galleryItems.length) return;
+        if (!motionAllowed.matches || !('IntersectionObserver' in window) || !galleryItems.length) return;
 
         const observer = new IntersectionObserver((entries, currentObserver) => {
           entries.forEach(entry => {
