@@ -64,10 +64,9 @@
     </script>
     <!-- Header mit Navigation -->
     <header>
-      <!-- Weiße Scroll-Leiste -->
-      <div class="scroll-bar"></div>
-      
       <nav class="top-nav">
+        <!-- Weiße Leiste gleitet beim Scrollen vor das große Hauptlogo. -->
+        <div class="scroll-bar"></div>
         <div class="nav-left">
           <!-- Hamburger Menu Button (oben links) -->
           <button class="menu-toggle" id="menuToggle" aria-label="Menü öffnen">
@@ -156,29 +155,35 @@
         <!-- Galerie Überschrift -->
         <h2 class="gallery-heading" id="gallery">Meine Sammlung</h2>
 
-        <!-- Galerie mit 3 Bildern -->
+        <!-- Galerie mit drei vorhandenen Ikonen und drei freien Rahmen -->
         <div class="gallery-container">
-          <div class="gallery-item">
-            <img src="images/Maria_Ikone.jpeg" alt="Maria Ikone">
+          <article class="gallery-item" data-title="Maria" data-description="Diese handgemalte Ikone zeigt Maria. Jede Ikone entsteht Schritt für Schritt mit Geduld und Sorgfalt." data-image="images/Maria_Ikone.jpeg">
+            <img src="images/Maria_Ikone.jpeg" alt="Maria Ikone" data-pin-nopin="true">
             <div class="gallery-overlay">
               <h3>Maria</h3>
               <p>Handgemalte Ikone</p>
+              <button class="gallery-detail-button" type="button">Sieh sie dir genauer an</button>
             </div>
-          </div>
-          <div class="gallery-item">
-            <img src="images/Jesus_Ikone.jpeg" alt="Jesus Ikone">
+          </article>
+          <article class="gallery-item" data-title="Jesus Christus" data-description="Diese handgemalte Ikone zeigt Jesus Christus. Weitere Informationen zur Entstehung und Bedeutung folgen." data-image="images/Jesus_Ikone.jpeg">
+            <img src="images/Jesus_Ikone.jpeg" alt="Jesus Ikone" data-pin-nopin="true">
             <div class="gallery-overlay">
               <h3>Jesus Christus</h3>
               <p>Mit Sorgfalt von Hand gemalt</p>
+              <button class="gallery-detail-button" type="button">Sieh sie dir genauer an</button>
             </div>
-          </div>
-          <div class="gallery-item">
-            <img src="images/5AF6B252-7263-4E6E-A71E-7C389F8A5A28_1_201_a.jpeg" alt="Ikonenmalerei 3">
+          </article>
+          <article class="gallery-item" data-title="Erzengel Michael" data-description="Diese Ikone zeigt den Erzengel Michael. Weitere Informationen zur Entstehung und Bedeutung folgen." data-image="images/5AF6B252-7263-4E6E-A71E-7C389F8A5A28_1_201_a.jpeg">
+            <img src="images/5AF6B252-7263-4E6E-A71E-7C389F8A5A28_1_201_a.jpeg" alt="Ikonenmalerei 3" data-pin-nopin="true">
             <div class="gallery-overlay">
-              <h3>Einblick in die Sammlung</h3>
-              <p>Weitere Arbeit aus dem Atelier</p>
+              <h3>Erzengel Michael</h3>
+              <p>Handgemalte Ikone</p>
+              <button class="gallery-detail-button" type="button">Sieh sie dir genauer an</button>
             </div>
-          </div>
+          </article>
+          <article class="gallery-item gallery-item-empty" data-title="Weitere Ikone" data-description="Dieser Rahmen ist für eine kommende Ikone reserviert." data-empty="true"><div class="empty-frame" aria-hidden="true"></div><div class="gallery-overlay"><h3>Weitere Ikone</h3><p>Bild folgt</p><button class="gallery-detail-button" type="button">Mehr erfahren</button></div></article>
+          <article class="gallery-item gallery-item-empty" data-title="Weitere Ikone" data-description="Dieser Rahmen ist für eine kommende Ikone reserviert." data-empty="true"><div class="empty-frame" aria-hidden="true"></div><div class="gallery-overlay"><h3>Weitere Ikone</h3><p>Bild folgt</p><button class="gallery-detail-button" type="button">Mehr erfahren</button></div></article>
+          <article class="gallery-item gallery-item-empty" data-title="Weitere Ikone" data-description="Dieser Rahmen ist für eine kommende Ikone reserviert." data-empty="true"><div class="empty-frame" aria-hidden="true"></div><div class="gallery-overlay"><h3>Weitere Ikone</h3><p>Bild folgt</p><button class="gallery-detail-button" type="button">Mehr erfahren</button></div></article>
         </div>
       </section>
 
@@ -200,10 +205,16 @@
       </footer>
     </div>
 
+    <div id="page-icon-detail" class="page-wrapper hidden">
+      <header class="icon-detail-topbar"><button id="detailBackButton" class="contact-back-btn icon-detail-back" type="button" aria-label="Zurück zur Sammlung"><span class="icon-detail-back-arrow" aria-hidden="true">←</span><span>Zurück</span></button><img src="images/Logo%20Kein_Name.png" alt="Atelier St. Ioseph" class="icon-detail-logo"></header>
+      <main class="icon-detail-page"><div class="icon-detail-layout"><div class="icon-detail-image-wrap" id="iconDetailImageWrap"><img id="iconDetailImage" alt="" data-pin-nopin="true"></div><section class="icon-detail-copy"><p class="icon-detail-kicker">Aus meiner Sammlung</p><h1 id="iconDetailTitle"></h1><div class="icon-detail-divider"></div><p id="iconDetailDescription"></p><a class="detail-contact-link" href="#contact">Frage zu dieser Ikone? <span>Kontakt aufnehmen →</span></a></section></div></main>
+      <footer class="contact-footer"><div class="container"><p>&copy; 2026 Atelier St. Ioseph. Alle Rechte vorbehalten.</p></div></footer>
+    </div>
+
     <!-- SEITE 2: KONTAKT - Separate Kontakt Seite -->
     <div id="page-contact" class="page-wrapper hidden">
       <header class="contact-header">
-        <button id="backToHome" class="back-button" aria-label="Zurück zur Startseite">← Zurück</button>
+        <button id="backToHome" class="back-button contact-back-pill" aria-label="Zurück zur Startseite"><span class="icon-detail-back-arrow" aria-hidden="true">←</span><span>Zurück</span></button>
         <img src="images/End_Logo_Transparent.png" alt="Atelier St. Ioseph" class="contact-logo">
       </header>
 
@@ -211,25 +222,37 @@
       <div class="scroll-bar-contact"></div>
       
       <nav class="contact-nav">
-        <button class="contact-back-btn" id="contactBackBtn" aria-label="Zurück zur Startseite">← Zurück</button>
+        <button class="contact-back-btn contact-back-pill" id="contactBackBtn" aria-label="Zurück zur Startseite"><span class="icon-detail-back-arrow" aria-hidden="true">←</span><span>Zurück</span></button>
         <img src="images/Logo%20Kein_Name.png" alt="Atelier St. Ioseph" class="contact-scroll-logo">
       </nav>
 
       <section class="contact-page">
-        <div class="container">
-          <h1>Kontakt</h1>
-          <p class="contact-intro">Du interessierst dich für eine Ikone oder hast eine Frage? Schreib mir gerne. Ich freue mich, von dir zu hören.</p>
-          
-          <form class="contact-form" id="contactForm">
-            <label for="contactName">Name</label>
-            <input id="contactName" name="name" type="text" autocomplete="name" required>
-            <label for="contactEmail">E-Mail</label>
-            <input id="contactEmail" name="email" type="email" autocomplete="email" required>
-            <label for="contactMessage">Nachricht</label>
-            <textarea id="contactMessage" name="message" required></textarea>
-            <p class="contact-form-note">Beim Klick öffnet sich dein E-Mail-Programm mit deiner Nachricht. Du kannst mir auch direkt an <a href="mailto:Iosef.mitrica@icloud.com">Iosef.mitrica@icloud.com</a> schreiben.</p>
-            <button type="submit">E-Mail vorbereiten</button>
-          </form>
+        <div class="container contact-layout">
+          <div class="contact-story">
+            <p class="contact-eyebrow"><span></span> Atelier St. Ioseph · Persönlicher Kontakt</p>
+            <h1>Ein persönlicher Austausch beginnt hier.</h1>
+            <p class="contact-intro">Du interessierst dich für eine Ikone oder hast eine Frage? Schreib mir gerne. Ich freue mich, von dir zu hören.</p>
+            <a class="contact-email-card" href="mailto:Iosef.mitrica@icloud.com">
+              <span class="contact-mail-mark" aria-hidden="true">✉</span>
+              <span class="contact-email-copy"><small>Du erreichst mich direkt unter</small><strong>Iosef.mitrica@icloud.com</strong></span>
+              <span class="contact-email-arrow" aria-hidden="true">↗</span>
+            </a>
+            <p class="contact-personal-note"><span aria-hidden="true">✦</span> Jede Nachricht wird persönlich gelesen und beantwortet.</p>
+          </div>
+
+          <div class="contact-form-card">
+            <p class="contact-form-kicker">Deine Nachricht</p>
+            <h2>Worum geht es?</h2>
+            <p class="contact-form-lead">Fülle das Formular aus. Anschließend öffnet sich dein E-Mail-Programm mit deiner Nachricht.</p>
+            <form class="contact-form" id="contactForm">
+              <div class="contact-field-grid">
+                <div class="contact-field"><label for="contactName">Name</label><input id="contactName" name="name" type="text" autocomplete="name" placeholder="Dein Name" required></div>
+                <div class="contact-field"><label for="contactEmail">E-Mail</label><input id="contactEmail" name="email" type="email" autocomplete="email" placeholder="name@beispiel.de" required></div>
+              </div>
+              <div class="contact-field"><label for="contactMessage">Nachricht</label><textarea id="contactMessage" name="message" placeholder="Schreib mir, was dich beschäftigt …" required></textarea></div>
+              <button type="submit"><span>E-Mail vorbereiten</span><span class="contact-submit-arrow" aria-hidden="true">→</span></button>
+            </form>
+          </div>
         </div>
       </section>
 
@@ -527,6 +550,12 @@
       // === SCROLL STATE: Header shows white bar only when scrolled ===
       (function() {
         function updateScrollState() {
+          // Detailansicht hat eine eigene schmale Leiste und blendet die Startseiten-Navigation aus.
+          if (document.body.classList.contains('icon-detail-view')) {
+            document.body.classList.remove('scrolled', 'contact-scrolled', 'privacy-scrolled');
+            return;
+          }
+
           // Für Kontakt-Seite
           if (document.body.classList.contains('contact-view')) {
             document.body.classList.remove('scrolled');
@@ -736,6 +765,64 @@
             showHomePage();
           });
         }
+      })();
+
+      // Detailansicht für jede Karte der Sammlung.
+      (function() {
+        const detailPage = document.getElementById('page-icon-detail');
+        const homePage = document.getElementById('page-home');
+        const title = document.getElementById('iconDetailTitle');
+        const description = document.getElementById('iconDetailDescription');
+        const imageWrap = document.getElementById('iconDetailImageWrap');
+        const image = document.getElementById('iconDetailImage');
+        let collectionScrollPosition = 0;
+        const detailTransitionDuration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 420;
+        function openDetail(item) {
+          collectionScrollPosition = window.scrollY;
+          title.textContent = item.dataset.title;
+          description.textContent = item.dataset.description;
+          imageWrap.classList.toggle('is-empty', item.dataset.empty === 'true');
+          if (item.dataset.image) {
+            image.src = item.dataset.image;
+            image.alt = item.dataset.title;
+            image.hidden = false;
+          } else {
+            image.removeAttribute('src');
+            image.alt = '';
+            image.hidden = true;
+          }
+          homePage.classList.add('hidden');
+          detailPage.classList.remove('hidden');
+          detailPage.classList.remove('detail-leaving');
+          detailPage.classList.add('detail-entering');
+          document.body.classList.add('icon-detail-view');
+          window.scrollTo(0, 0);
+          window.setTimeout(() => {
+            detailPage.classList.remove('detail-entering');
+          }, detailTransitionDuration);
+        }
+        document.querySelectorAll('.gallery-item').forEach(item => {
+          const button = item.querySelector('.gallery-detail-button');
+          button.addEventListener('click', () => openDetail(item));
+        });
+        function closeDetail() {
+          detailPage.classList.remove('detail-entering');
+          detailPage.classList.add('detail-leaving');
+          window.setTimeout(() => {
+            detailPage.classList.add('hidden');
+            detailPage.classList.remove('detail-leaving');
+            homePage.classList.remove('hidden');
+            window.scrollTo(0, collectionScrollPosition);
+            document.body.classList.toggle('scrolled', collectionScrollPosition > 10);
+            document.body.classList.remove('icon-detail-view');
+          }, detailTransitionDuration);
+        }
+        document.getElementById('detailBackButton').addEventListener('click', closeDetail);
+        document.querySelector('.detail-contact-link').addEventListener('click', event => {
+          event.preventDefault();
+          closeDetail();
+          window.setTimeout(() => document.querySelector('.contact-btn').click(), detailTransitionDuration);
+        });
       })();
 
       // Carousel automatischer Bildwechsel (außerhalb der Seiten-Funktionen)
