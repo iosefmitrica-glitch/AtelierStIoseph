@@ -2694,6 +2694,61 @@ body.privacy-view.privacy-scrolled .privacy-back-btn {
   .contact-header .contact-back-pill { left:10px; gap:7px; padding:0 9px; font-size:13px; }
 }
 
+/* Feinschliff für die echte Startseite auf Touch-Geräten. */
+@media (max-width: 600px) {
+  .about .gallery-container {
+    width: calc(100% + 24px);
+    margin: 0 -12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .gallery-item {
+    height: clamp(220px, 66vw, 270px);
+    border-radius: 3px;
+  }
+
+  .gallery-item img {
+    object-position: center;
+  }
+
+  .gallery-overlay {
+    padding: 14px 10px 16px;
+  }
+
+  .gallery-overlay h3 {
+    font-size: clamp(15px, 4vw, 18px);
+  }
+
+  .gallery-overlay p {
+    font-size: 12px;
+  }
+
+  .gallery-detail-button {
+    min-height: 42px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .about .gallery-container {
+    gap: 7px;
+  }
+
+  .gallery-item {
+    height: clamp(205px, 64vw, 232px);
+  }
+
+  .gallery-detail-button {
+    letter-spacing: -.02em;
+    padding-right: 6px;
+    padding-left: 6px;
+    font-size: 11px;
+    line-height: 1.25;
+  }
+}
+
 /* Desktop-only motion: subtle feedback and gallery reveal on scroll. */
 @media (min-width: 769px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
   button,
